@@ -1,24 +1,30 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import SplashScreen from './components/SplashScreen';
+import LoginScreen from './components/LoginScreen';
+import Dashboard from './components/Dashboard';
 import './App.css';
 
 function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [showLogin, setShowLogin] = useState(false);
+  const [showDashboard, setShowDashboard] = useState(false);
+
+  const handleSplashComplete = () => {
+    setShowSplash(false);
+    setShowLogin(true);
+  };
+
+  const handleLoginSuccess = () => {
+    setShowLogin(false);
+    setShowDashboard(true);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {showSplash && <SplashScreen onAnimationComplete={handleSplashComplete} />}
+      {showLogin && <LoginScreen onLoginSuccess={handleLoginSuccess} />}
+      {showDashboard && <Dashboard />}
+    </>
   );
 }
 
