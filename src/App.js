@@ -1,31 +1,15 @@
-import React, { useState } from 'react';
-import SplashScreen from './components/SplashScreen';
-import LoginScreen from './components/LoginScreen';
-import Dashboard from './components/Dashboard';
-import './App.css';
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import ResidentApp from './ResidentApp';
+import AdminApp from './admin/AdminApp';
 
-function App() {
-  const [showSplash, setShowSplash] = useState(true);
-  const [showLogin, setShowLogin] = useState(false);
-  const [showDashboard, setShowDashboard] = useState(false);
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-    setShowLogin(true);
-  };
-
-  const handleLoginSuccess = () => {
-    setShowLogin(false);
-    setShowDashboard(true);
-  };
-
+export default function App() {
   return (
-    <>
-      {showSplash && <SplashScreen onAnimationComplete={handleSplashComplete} />}
-      {showLogin && <LoginScreen onLoginSuccess={handleLoginSuccess} />}
-      {showDashboard && <Dashboard />}
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/*" element={<ResidentApp />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
-
-export default App;

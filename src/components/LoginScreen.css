@@ -105,7 +105,12 @@
   padding: 0;
 }
 
+/* Deep “java” black — primary login actions */
 .login-actions {
+  --login-java-black: #0a0a0a;
+  --login-java-black-hover: #1a1a1a;
+  --login-java-black-active: #050505;
+  --login-java-border: #0a0a0a;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -113,34 +118,199 @@
   padding-bottom: 40px;
 }
 
-.login-button {
+.login-banner-error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(220, 53, 69, 0.15);
+  color: #b02a37;
+  font-size: 0.875rem;
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* Compact Google sign-in (icon only) */
+.login-google-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.login-google-row-after-or {
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.login-google-icon-btn {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 14px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.login-google-icon-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.35), 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.login-google-icon-btn:hover:not(:disabled) {
+  background: #f8f8f8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login-google-icon-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.login-google-icon-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.login-google-loading {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #e8e8e8;
+  border-top-color: #4285f4;
+  border-radius: 50%;
+  animation: login-google-spin 0.65s linear infinite;
+}
+
+@keyframes login-google-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 8px;
+  font-size: 0.8rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.login-divider span {
+  flex-shrink: 0;
+}
+
+.login-email-modal.custom-modal {
+  max-width: 360px;
+}
+
+.login-email-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #333;
+}
+
+.login-email-tab {
+  flex: 1;
+  padding: 10px 12px;
+  font-size: 0.875rem;
+  border: none;
+  background: #1c1c1c;
+  color: #aaa;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.login-email-tab.active {
+  background: #2c2c2c;
+  color: #fff;
+  font-weight: 600;
+}
+
+.login-email-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+.login-email-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  background: #1c1c1c;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.login-email-input:focus {
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.45);
+}
+
+.login-actions .login-button {
   width: 100%;
   padding: 16px 24px;
-  background-color: #2C2C2C;
-  border: 1px solid #2C2C2C;
+  background-color: var(--login-java-black);
+  border: 1px solid var(--login-java-border);
   border-radius: 12px;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   font-size: 1rem;
   font-weight: 400;
-  color: #FFFFFF;
+  color: #ffffff;
   text-align: center;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease,
+    opacity 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.login-button:hover {
-  background-color: #3A3A3A;
-  border-color: #3A3A3A;
+
+.login-actions .btn.btn-dark.login-button {
+  background-color: var(--login-java-black) !important;
+  border-color: var(--login-java-border) !important;
+  color: #ffffff !important;
 }
 
-.login-button:active {
-  background-color: #1F1F1F;
+.login-actions .login-button:hover:not(:disabled) {
+  background-color: var(--login-java-black-hover);
+  border-color: var(--login-java-black-hover);
+}
+
+.login-actions .btn.btn-dark.login-button:hover:not(:disabled) {
+  background-color: var(--login-java-black-hover) !important;
+  border-color: var(--login-java-black-hover) !important;
+  color: #ffffff !important;
+}
+
+.login-actions .login-button:active:not(:disabled) {
+  background-color: var(--login-java-black-active);
+  border-color: var(--login-java-black-active);
   transform: scale(0.98);
 }
 
-.login-button:focus {
+.login-actions .login-button:focus {
   outline: none;
   box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.3);
 }
@@ -181,7 +351,7 @@
     margin-bottom: 20px;
   }
   
-  .login-button {
+  .login-actions .login-button {
     padding: 14px 20px;
     font-size: 0.95rem;
   }
@@ -312,11 +482,34 @@
   z-index: 1;
 }
 
+.recaptcha-container-login {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .otp-container {
   display: flex;
   justify-content: center;
   gap: 12px;
   margin-top: 20px;
+}
+
+.otp-container-6 {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.otp-container-6 .otp-input {
+  width: 40px;
+  height: 50px;
+  font-size: 1.25rem;
 }
 
 .otp-input {
@@ -340,10 +533,20 @@
   color: white;
   font-weight: 500;
   cursor: pointer;
+  background: none;
+  border: none;
+  text-decoration: underline;
+  font-size: inherit;
 }
 
 .resend-link:hover {
   text-decoration: underline;
+  color: #e3f2fd;
+}
+
+.resend-link:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 
